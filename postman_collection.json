@@ -1,0 +1,1324 @@
+{
+	"info": {
+		"_postman_id": "e3cb97ed-74c9-4721-bb8c-a2c72a0d307b",
+		"name": "java2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27745995",
+		"_collection_link": "https://cloudy-station-110743.postman.co/workspace/java2~eec22bff-050f-48cb-8956-3579b35b206c/collection/27745995-e3cb97ed-74c9-4721-bb8c-a2c72a0d307b?action=share&source=collection_link&creator=27745995"
+	},
+	"item": [
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "signup",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"test@me.com\",\r\n    \"password\": \"testMe\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/users/signup",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"users",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"alice@example.com\",\r\n    \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/users/login",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getUser",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/users",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"alice@example.com\",\r\n    \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/users",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/users",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"users"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "tracker",
+			"item": [
+				{
+					"name": "getTracker",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/tracker",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tracker"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "setSchedule",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"workoutId\": 1,\r\n    \"trackedWorkoutId\": null,\r\n    \"workoutIsOnce\": true,\r\n    \"workoutIsRecurring\": false,\r\n    \"recurringIntervalInDays\": null,\r\n    \"nextIntervalDay\": 0,\r\n    \"recurringDaysOfWeek\": [],\r\n    \"workoutDue\": false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/tracker",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tracker"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "startSession",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/tracker/tracked/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tracker",
+								"tracked",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "endSession",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 5,\r\n    \"workoutId\": 1,\r\n    \"startTime\": 1693494935748,\r\n    \"endTime\": null,\r\n    \"exerciseMetrics\": [\r\n        {\r\n            \"exerciseType\": \"ENDURANCE\",\r\n            \"id\": 26,\r\n            \"exerciseId\": 1,\r\n            \"breakTimeInSeconds\": null,\r\n            \"durationInMinutes\": null,\r\n            \"intervals\": null\r\n        },\r\n        {\r\n            \"exerciseType\": \"REPETITION\",\r\n            \"id\": 27,\r\n            \"exerciseId\": 2,\r\n            \"breakTimeInSeconds\": null,\r\n            \"sets\": null,\r\n            \"reps\": [],\r\n            \"weightsInKg\": []\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/tracker/tracked",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tracker",
+								"tracked"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "tracked",
+			"item": [
+				{
+					"name": "getAll",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/tracked",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tracked"
+							],
+							"query": [
+								{
+									"key": "dateFilter",
+									"value": "PRE",
+									"disabled": true
+								},
+								{
+									"key": "date",
+									"value": "1689015339",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getOne",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/tracked/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tracked",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"workoutId\": 1,\r\n    \"startTime\": 1692642049694,\r\n    \"endTime\": null,\r\n    \"exerciseMetrics\": [\r\n        {\r\n            \"exerciseType\": \"ENDURANCE\",\r\n            \"id\": 3,\r\n            \"exerciseId\": 1,\r\n            \"breakTimeInSeconds\": 22,\r\n            \"durationInMinutes\": 128,\r\n            \"intervals\": 22\r\n        },\r\n        {\r\n            \"exerciseType\": \"ENDURANCE\",\r\n            \"id\": 4,\r\n            \"exerciseId\": 1,\r\n            \"breakTimeInSeconds\": 11,\r\n            \"durationInMinutes\": 1,\r\n            \"intervals\": 1\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/tracked/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tracked",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/tracked/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tracked",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "metrics",
+			"item": [
+				{
+					"name": "getAll",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/metrics",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"metrics"
+							],
+							"query": [
+								{
+									"key": "exerciseType",
+									"value": "REPETITION",
+									"disabled": true
+								},
+								{
+									"key": "exerciseType",
+									"value": "ENDURANCE",
+									"disabled": true
+								},
+								{
+									"key": "metricsType",
+									"value": "GOAL",
+									"disabled": true
+								},
+								{
+									"key": "breakTimeInSeconds",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "durationInMinutes",
+									"value": "5",
+									"description": "only available for endurance",
+									"disabled": true
+								},
+								{
+									"key": "intervals",
+									"value": "5",
+									"description": "only available for endurance",
+									"disabled": true
+								},
+								{
+									"key": "sets",
+									"value": "2",
+									"description": "only available for repetition",
+									"disabled": true
+								},
+								{
+									"key": "rep",
+									"value": "3",
+									"description": "only available for repetition",
+									"disabled": true
+								},
+								{
+									"key": "weight",
+									"value": "2",
+									"description": "only available for repetition",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getOne",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/metrics/3",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"metrics",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"exerciseType\": \"ENDURANCE\",\r\n    \"id\": 3,\r\n    \"exerciseId\": 1,\r\n    \"breakTimeInSeconds\": 2,\r\n    \"durationInMinutes\": null,\r\n    \"intervals\": null\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/metrics/3",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"metrics",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/metrics/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"metrics",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "tag",
+			"item": [
+				{
+					"name": "getAll",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/tags",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tags"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "test",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getOne",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/tags/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tags",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"testCreate\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/tags",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tags"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"name\": \"testUpdate\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/tags/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tags",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/tags/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"tags",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "workout",
+			"item": [
+				{
+					"name": "getAll",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/workouts",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"workouts"
+							],
+							"query": [
+								{
+									"key": "goal",
+									"value": "MUSCLE_GAIN",
+									"disabled": true
+								},
+								{
+									"key": "tagName",
+									"value": "testMe",
+									"disabled": true
+								},
+								{
+									"key": "exerciseName",
+									"value": "e2",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getOne",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/workouts/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"workouts",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"testCreate\",\r\n    \"goal\": \"MUSCLE_GAIN\",\r\n    \"tags\": [\r\n        {\r\n            \"id\": 2,\r\n            \"name\": \"testMe\"\r\n        }\r\n    ],\r\n    \"exerciseInOrder\": [\r\n        {\r\n            \"id\": 1,\r\n            \"createdAt\": 1691950622359,\r\n            \"name\": \"e1\",\r\n            \"description\": \"dev\",\r\n            \"steps\": [\r\n                \"push\",\r\n                \"pull\"\r\n            ],\r\n            \"difficulty\": \"BEGINNER\",\r\n            \"exerciseExecution\": \"BAND\",\r\n            \"type\": \"ENDURANCE\",\r\n            \"muscles\": [\r\n                \"ABDOMINALS\",\r\n                \"BICEPS\"\r\n            ],\r\n            \"tags\": [\r\n                {\r\n                    \"id\": 1,\r\n                    \"name\": \"test\"\r\n                },\r\n                {\r\n                    \"id\": 2,\r\n                    \"name\": \"testMe\"\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"id\": 2,\r\n            \"createdAt\": 1691950622373,\r\n            \"name\": \"e2\",\r\n            \"description\": \"pro\",\r\n            \"steps\": [\r\n                \"push\"\r\n            ],\r\n            \"difficulty\": \"INTERMEDIATE\",\r\n            \"exerciseExecution\": \"BARBELL\",\r\n            \"type\": \"REPETITION\",\r\n            \"muscles\": [\r\n                \"ABDOMINALS\"\r\n            ],\r\n            \"tags\": [\r\n                {\r\n                    \"id\": 1,\r\n                    \"name\": \"test\"\r\n                }\r\n            ]\r\n        }\r\n    ],\r\n    \"exerciseGoals\": [\r\n        {\r\n            \"exerciseType\": \"ENDURANCE\",\r\n            \"id\": 3,\r\n            \"exerciseId\": 1,\r\n            \"breakTimeInSeconds\": 1,\r\n            \"durationInMinutes\": 1,\r\n            \"intervals\": 3\r\n        },\r\n        {\r\n            \"exerciseType\": \"REPETITION\",\r\n            \"id\": 4,\r\n            \"exerciseId\": 2,\r\n            \"breakTimeInSeconds\": 2,\r\n            \"sets\": 4,\r\n            \"reps\": [\r\n                1,\r\n                2\r\n            ],\r\n            \"weightsInKg\": [\r\n                23.0,\r\n                24.0\r\n            ]\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/workouts",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"workouts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"createdAt\": 1692032359509,\r\n    \"name\": \"testUpdate\",\r\n    \"goal\": \"MUSCLE_GAIN\",\r\n    \"tags\": [\r\n        {\r\n            \"id\": 1,\r\n            \"name\": \"test\"\r\n        },\r\n        {\r\n            \"id\": 2,\r\n            \"name\": \"testMe\"\r\n        }\r\n    ],\r\n    \"exerciseInOrder\": [\r\n        {\r\n            \"id\": 1,\r\n            \"createdAt\": 1692032359484,\r\n            \"name\": \"e1\",\r\n            \"description\": \"dev\",\r\n            \"steps\": [\r\n                \"push\",\r\n                \"pull\"\r\n            ],\r\n            \"difficulty\": \"BEGINNER\",\r\n            \"exerciseExecution\": \"BAND\",\r\n            \"type\": \"ENDURANCE\",\r\n            \"muscles\": [\r\n                \"ABDOMINALS\",\r\n                \"BICEPS\"\r\n            ],\r\n            \"tags\": [\r\n                {\r\n                    \"id\": 1,\r\n                    \"name\": \"test\"\r\n                },\r\n                {\r\n                    \"id\": 2,\r\n                    \"name\": \"testMe\"\r\n                }\r\n            ]\r\n        },\r\n        {\r\n            \"id\": 2,\r\n            \"createdAt\": 1692032359500,\r\n            \"name\": \"e2\",\r\n            \"description\": \"pro\",\r\n            \"steps\": [\r\n                \"push\"\r\n            ],\r\n            \"difficulty\": \"INTERMEDIATE\",\r\n            \"exerciseExecution\": \"BARBELL\",\r\n            \"type\": \"REPETITION\",\r\n            \"muscles\": [\r\n                \"ABDOMINALS\"\r\n            ],\r\n            \"tags\": [\r\n                {\r\n                    \"id\": 1,\r\n                    \"name\": \"test\"\r\n                }\r\n            ]\r\n        }\r\n    ],\r\n    \"exerciseGoals\": [\r\n        {\r\n            \"exerciseType\": \"ENDURANCE\",\r\n            \"id\": 1,\r\n            \"exerciseId\": 1,\r\n            \"breakTimeInSeconds\": 4,\r\n            \"durationInMinutes\": 1,\r\n            \"intervals\": 6\r\n        },\r\n        {\r\n            \"exerciseType\": \"REPETITION\",\r\n            \"id\": 2,\r\n            \"exerciseId\": 2,\r\n            \"breakTimeInSeconds\": 2,\r\n            \"sets\": 4,\r\n            \"reps\": [\r\n                2,\r\n                2\r\n            ],\r\n            \"weightsInKg\": [\r\n                1.0,\r\n                22.0\r\n            ]\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/workouts/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"workouts",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/workouts/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"workouts",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "exercise",
+			"item": [
+				{
+					"name": "getAll",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/exercises",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"exercises"
+							],
+							"query": [
+								{
+									"key": "difficulty",
+									"value": "BEGINNER",
+									"disabled": true
+								},
+								{
+									"key": "exerciseExecution",
+									"value": "BARBELL",
+									"disabled": true
+								},
+								{
+									"key": "type",
+									"value": "REPETITION",
+									"disabled": true
+								},
+								{
+									"key": "muscle",
+									"value": "BICEPS",
+									"disabled": true
+								},
+								{
+									"key": "tagName",
+									"value": "testMe",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getOne",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/exercises/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"exercises",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Sample Exercise\",\r\n  \"description\": \"This is a sample exercise description.\",\r\n  \"steps\": [\"Step 1: Start\", \"Step 2: Perform\", \"Step 3: Finish\"],\r\n  \"difficulty\": \"BEGINNER\",\r\n  \"exerciseExecution\": \"BODYWEIGHT\",\r\n  \"type\": \"REPETITION\",\r\n  \"muscles\": [\"BICEPS\", \"SHOULDERS\"],\r\n  \"tags\": [\r\n    {\r\n      \"id\": 1,\r\n      \"name\": \"test\"\r\n    },\r\n    {\r\n      \"id\": 2,\r\n      \"name\": \"testMe\"\r\n    }\r\n  ]\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/exercises",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"exercises"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"createdAt\": 1691938347968,\r\n    \"name\": \"updatedExercise\",\r\n    \"description\": \"updated description\",\r\n    \"steps\": [\r\n        \"push\",\r\n        \"pull\"\r\n    ],\r\n    \"difficulty\": \"INTERMEDIATE\",\r\n    \"exerciseExecution\": \"KETTLEBELLS\",\r\n    \"type\": \"ENDURANCE\",\r\n    \"muscles\": [\r\n        \"LOWERBACK\",\r\n        \"TRICEPS\"\r\n    ],\r\n    \"tags\": [\r\n        {\r\n            \"id\": 1,\r\n            \"name\": \"test\"\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/exercises/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"exercises",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/exercises/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"exercises",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
